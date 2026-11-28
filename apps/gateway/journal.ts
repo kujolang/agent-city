@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { validateEvent, type CityEvent } from "../../packages/protocol/index";
 import {
   initialTruth,
-  reduceTruth,
   reduceMany,
   type Truth,
 } from "../../packages/world-core/index";
@@ -15,6 +14,7 @@ import {
 } from "../../packages/world-core/replay";
 export const sha = (value: unknown) =>
   createHash("sha256").update(canonical(value)).digest("hex");
+const CHECKPOINT_INTERVAL = 1000;
 export class Journal {
   readonly db: DatabaseSync;
   state: Truth;
@@ -36,9 +36,16 @@ export class Journal {
     }
     const tail = this.db
       .prepare("SELECT body FROM journal WHERE seq>? ORDER BY seq")
-      .all(this.state.order) as { body: string }[];
-    for (const row of tail)
-      this.state = reduceTruth(this.state, JSON.parse(row.body));
+      .iterate(this.state.order) as Iterable<{ body: string }>;
+    const batch: CityEvent[] = [];
+    for (const row of tail) {
+      batch.push(JSON.parse(row.body));
+      if (batch.length === CHECKPOINT_INTERVAL) {
+        this.state = reduceMany(this.state, batch);
+        batch.length = 0;
+      }
+    }
+    if (batch.length) this.state = reduceMany(this.state, batch);
   }
   get(key: string) {
     return (
@@ -82,7 +89,8 @@ export class Journal {
       }
       next = reduceMany(this.state, accepted);
       if (
-        Math.floor(next.order / 1000) !== Math.floor(this.state.order / 1000)
+        Math.floor(next.order / CHECKPOINT_INTERVAL) !==
+        Math.floor(this.state.order / CHECKPOINT_INTERVAL)
       ) {
         this.set("truth", JSON.stringify(next));
         this.set("checkpointHash", sha(next));
@@ -111,8 +119,7 @@ export class Journal {
 
   bundle(versions: ReplayBundle["versions"], run?: string): ReplayBundle {
     const events = this.events(run);
-    let snapshot = initialTruth();
-    for (const e of events) snapshot = reduceTruth(snapshot, e);
+    const snapshot = reduceMany(initialTruth(), events);
     const body: Omit<ReplayBundle, "checksum"> = {
       schema: REPLAY_VERSION,
       versions,

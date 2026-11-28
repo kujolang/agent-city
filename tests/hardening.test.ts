@@ -106,6 +106,46 @@ test("checkpoints detect altered snapshots before serving truth", () => {
   rmSync(dir, { recursive: true });
 });
 
+test("replays a long journal without a checkpoint and preserves run exports", () => {
+  const dir = mkdtempSync(join(tmpdir(), "city-journal-recovery-"));
+  const path = join(dir, "journal.sqlite");
+  const template = events.find((event) => event.type === "operation.finished")!;
+  const observations = Array.from({ length: 2001 }, (_, i) => ({
+    ...template,
+    eventId: "recovery-" + i,
+    order: i + 1,
+  }));
+  try {
+    const journal = new Journal(path);
+    const expected = sha(observations.reduce(reduceTruth, initialTruth()));
+    try {
+      journal.append(observations);
+      const run = template.run.namespace + ":" + template.run.id;
+      const bundle = journal.bundle(versions, run);
+      expect(bundle.events.map((event) => event.eventId)).toEqual(
+        observations.map((event) => event.eventId),
+      );
+      expect(sha(verifyReplay(bundle))).toBe(expected);
+      journal.db.exec(
+        "DELETE FROM meta WHERE key IN ('truth', 'checkpointHash')",
+      );
+    } finally {
+      journal.close();
+    }
+    const recovered = new Journal(path);
+    try {
+      expect(sha(recovered.state)).toBe(expected);
+    } finally {
+      recovered.close();
+    }
+    expect(() =>
+      replay([...observations, { ...observations[0], order: 2002 }]),
+    ).toThrow("Replay order or identity conflict");
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
 test("batched reduction matches individual events across gaps, duplicates and attempts without mutating inputs", async () => {
   const { reduceMany } = await import("../packages/world-core/index");
   const sequence = [

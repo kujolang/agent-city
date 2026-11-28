@@ -1,4 +1,4 @@
-import { initialTruth, reduceTruth, type Truth } from "./index";
+import { initialTruth, reduceMany, type Truth } from "./index";
 import type { CityEvent } from "../protocol/index";
 export const REPLAY_VERSION = "agent-city.replay.v1";
 export const CORE_VERSION = "2";
@@ -37,15 +37,15 @@ export interface ReplayBundle {
 }
 /** No IO, time, producer integrations, or presentation side effects. */
 export function replay(events: CityEvent[]): Truth {
-  let state = initialTruth();
+  let previousOrder = 0;
   const identities = new Set<string>();
   for (const e of events) {
-    if (e.order <= state.order || identities.has(e.eventId))
+    if (e.order <= previousOrder || identities.has(e.eventId))
       throw Error("Replay order or identity conflict");
     identities.add(e.eventId);
-    state = reduceTruth(state, e);
+    previousOrder = e.order;
   }
-  return state;
+  return reduceMany(initialTruth(), events);
 }
 export function verifyReplay(bundle: ReplayBundle): Truth {
   if (
