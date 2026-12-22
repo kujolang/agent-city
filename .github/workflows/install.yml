@@ -173,9 +173,9 @@ jobs:
           cd "$RUNNER_TEMP/city/agent-city"
           "$RUNNER_TEMP/city/start.command" setup:workcell --build --enable
           node --import tsx scripts/installed-workcell-proof.ts
-          CITY_ENABLE_WORKCELL=1 CITY_WORKCELL_IMAGE=agent-city-kujo:1.7.0 node --import tsx scripts/workcell-project-proof.ts
+          CITY_ENABLE_WORKCELL=1 CITY_WORKCELL_IMAGE=agent-city-kujo:1.11.0 node --import tsx scripts/workcell-project-proof.ts
           cp evidence/mission-workcell/project-inputs/proof.json "$RUNNER_TEMP/workcell-project-inputs.json"
-          CITY_PROJECT_EXPORT_PROOF=1 CITY_ENABLE_WORKCELL=1 CITY_WORKCELL_IMAGE=agent-city-kujo:1.7.0 node --import tsx scripts/workcell-project-proof.ts
+          CITY_PROJECT_EXPORT_PROOF=1 CITY_ENABLE_WORKCELL=1 CITY_WORKCELL_IMAGE=agent-city-kujo:1.11.0 node --import tsx scripts/workcell-project-proof.ts
           cp evidence/mission-workcell/project-exports/proof.json "$RUNNER_TEMP/workcell-project-exports.json"
           CITY_LATENCY_SOFTWARE=1 node --import tsx scripts/runtime-latency-proof.ts
           cp evidence/runtime-latency/proof.json "$RUNNER_TEMP/runtime-latency.json"
