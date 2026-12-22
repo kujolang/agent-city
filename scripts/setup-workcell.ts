@@ -14,7 +14,7 @@ import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
 import { boundedCommand } from "../apps/runner/bounded-command";
 const root = resolve(import.meta.dirname, "..");
-const image = "agent-city-kujo:1.7.0";
+const image = "agent-city-kujo:1.11.0";
 const runtime = localRuntime(root);
 const args = process.argv.slice(2);
 const enable = args.includes("--enable");

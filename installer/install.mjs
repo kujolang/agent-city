@@ -34,7 +34,7 @@ export function validateSources(lock) {
   ];
   if (
     lock?.schema !== "agent-city.install-sources.v1" ||
-    lock.runtime !== "1.7.0" ||
+    lock.runtime !== "1.11.0" ||
     !lock.repositories ||
     Object.keys(lock.repositories).length !== required.length ||
     required.some(

@@ -1,6 +1,6 @@
 {
   "schema": "agent-city.install-sources.v1",
-  "runtime": "1.7.0",
+  "runtime": "1.11.0",
   "repositories": {
     "agents-sdk": "5a9d5525e511a293b743b1c44d9ef270fd491f9f",
     "dispatch": "e1bbc21166022b00fb21ed000cc4f3cbb26e7e07",

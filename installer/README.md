@@ -128,7 +128,7 @@ City directory:
 ```
 
 This explicit build downloads a digest-pinned Node/Debian base and installs Kujo
-1.7.0 from the integrity-locked runtime manifest with lifecycle scripts disabled.
+1.11.0 from the integrity-locked runtime manifest with lifecycle scripts disabled.
 Only the Dockerfile and two runtime manifests enter its temporary build context.
 No project files, credentials or agent tasks are copied into the image. The build
 runs Kujo's version check and records image identity/input hashes privately in
@@ -145,7 +145,7 @@ setup and start. Saved settings stay inside that runtime and survive managed upd
 An existing trusted local image can be selected without rebuilding:
 
 ```sh
-../start.command setup:workcell --image agent-city-kujo:1.7.0 --enable
+../start.command setup:workcell --image agent-city-kujo:1.11.0 --enable
 ```
 
 To remove the saved execution grant, run `../start.command setup:workcell --disable`

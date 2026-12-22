@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && rm -f /tmp/node.tar.xz \
     && rm -rf /var/lib/apt/lists/*
 LABEL org.opencontainers.image.title="Agent City Kujo execution"
-LABEL org.opencontainers.image.description="Local Workcell image with pinned Kujo 1.7.0"
+LABEL org.opencontainers.image.description="Local Workcell image with pinned Kujo 1.11.0"
 WORKDIR /opt/kujo-install
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund \
