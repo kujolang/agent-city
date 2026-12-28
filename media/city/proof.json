@@ -1,0 +1,23 @@
+{
+  "mission": "mission-4696d158-a5e5-48e4-9572-4e56b75186b2",
+  "scenes": [
+    "workshop",
+    "city",
+    "library",
+    "mcp",
+    "dojo"
+  ],
+  "profiles": [
+    "kujolang/kujo-agents:chain.frontend-developer",
+    "kujolang/kujo-agents:chain.code-reviewer",
+    "city-kujo-checker",
+    "local-workcell-invocation"
+  ],
+  "input": "Improve first-run setup\n\n  Preserve failed attempts  \nExport reviewed artifacts\n",
+  "review": "Grade: A. Requirement checks: every declared variable, including the loop variable, has the release_ prefix. The program reads project/changes.txt at execution time, splits on newlines, trims entries, discards blank lines, preserves order, and converts remaining entries to bullets. The heading and blank line are exact; join adds separators without a trailing newline. It writes the document with overwrite enabled and prints exactly once. Correctness concerns: none apparent from the supplied syntax example and context. The previous failed/unverified attempt remains in the supplied history. Suggested corrections: none. Execution and output checks remain pending; this is a static review only.",
+  "syntax": "valid",
+  "workcellExit": 0,
+  "output": "# Release notes\n\n- Improve first-run setup\n- Preserve failed attempts\n- Export reviewed artifacts",
+  "bytes": 97,
+  "stdoutMatch": true
+}

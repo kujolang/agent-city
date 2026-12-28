@@ -1,0 +1,19 @@
+See what your agents actually did.
+
+Agent City turns real tool activity into a map.
+
+Here's the task. Build a release notes tool.
+
+Follow the coder into the library for context.
+
+At the MCP Center, it reads documentation.
+
+Back in the workshop, the coder builds the tool.
+
+A separate agent reviews the code.
+
+In the dojo, follow the checker.
+
+We ran the tool again. All three entries matched.
+
+Agent City, from Kujo.

@@ -1,0 +1,44 @@
+1
+00:00:00,080 --> 00:00:02,320
+See what your agents actually did.
+
+2
+00:00:04,080 --> 00:00:07,517
+Agent City turns real
+tool activity into a map.
+
+3
+00:00:08,080 --> 00:00:11,143
+Here's the task.
+Build a release notes tool.
+
+4
+00:00:12,080 --> 00:00:14,913
+Follow the coder into
+the library for context.
+
+5
+00:00:16,080 --> 00:00:19,567
+At the MCP Center, it reads documentation.
+
+6
+00:00:20,080 --> 00:00:23,005
+Back in the workshop, the
+coder builds the tool.
+
+7
+00:00:24,080 --> 00:00:26,274
+A separate agent reviews the code.
+
+8
+00:00:28,080 --> 00:00:30,441
+In the dojo, follow the checker.
+
+9
+00:00:32,080 --> 00:00:35,704
+We ran the tool again.
+All three entries matched.
+
+10
+00:00:36,080 --> 00:00:38,127
+Agent City, from Kujo.

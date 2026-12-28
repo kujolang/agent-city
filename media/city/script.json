@@ -1,0 +1,64 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 3.98,
+      "text": "See what your agents actually did."
+    },
+    {
+      "start": 4.08,
+      "end": 7.98,
+      "text": "Agent City turns real tool activity into a map."
+    },
+    {
+      "start": 8.08,
+      "end": 11.98,
+      "text": "Here's the task. Build a release notes tool."
+    },
+    {
+      "start": 12.08,
+      "end": 15.98,
+      "text": "Follow the coder into the library for context."
+    },
+    {
+      "start": 16.08,
+      "end": 19.98,
+      "text": "At the MCP Center, it reads documentation.",
+      "spoken": "At the M C P Center, it reads documentation."
+    },
+    {
+      "start": 20.08,
+      "end": 23.98,
+      "text": "Back in the workshop, the coder builds the tool."
+    },
+    {
+      "start": 24.08,
+      "end": 27.98,
+      "text": "A separate agent reviews the code."
+    },
+    {
+      "start": 28.08,
+      "end": 31.98,
+      "text": "In the dojo, follow the checker."
+    },
+    {
+      "start": 32.08,
+      "end": 35.98,
+      "text": "We ran the tool again. All three entries matched."
+    },
+    {
+      "start": 36.08,
+      "end": 39.98,
+      "text": "Agent City, from Kujo."
+    }
+  ]
+}

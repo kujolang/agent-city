@@ -1,0 +1,83 @@
+/// Exploded case binding. The camera rises as the cover and twelve leaves settle.
+namespace bloodshot.casefile
+
+priv fn pt(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+
+@derive(Copy)
+priv struct Archive {
+    cover: bloodshot.MeshId
+    leaf: bloodshot.MeshId
+    label: bloodshot.MeshId
+    mark: bloodshot.MeshId
+    paper: bloodshot.MeshId
+    lamp: bloodshot.MeshId
+}
+
+priv fn lens(u: f32) -> bloodshot.Camera3D {
+    let eye = pt(-2.8 + 4.0*u, 2.55 + 3.35*u, 6.35 - 1.4*u)
+    let focus = pt(0.0, 0.88 - 0.56*u, 0.0)
+    bloodshot.Camera3D.photograph(eye, focus, 6.5, 0.24, 0.46, 16.0)
+}
+
+priv fn bind_pages(r: Archive, mut scene: bloodshot.Scene3D, eye: bloodshot.Camera3D, u: f32) {
+    let ink = bloodshot.Material3D { albedo: pt(0.013, 0.013, 0.013), roughness: 0.53 }
+    let white = bloodshot.Material3D { albedo: pt(0.94, 0.94, 0.94), roughness: 0.71 }
+    scene.begin_shutter(eye, eye, bloodshot.Trace3D {
+        spp: 3u32, bounces: 2u32, sample_key: .Some(31u64)
+        denoise_passes: 2u32, coverage_filter: 0.62
+        environment: pt(0.5, 0.5, 0.5), exposure: 1.25
+    })
+    scene.instance(r.paper, bloodshot.Transform3D {}, white)
+    scene.instance(r.cover, bloodshot.Transform3D.at(pt(0.0, 0.05, 0.0)), ink)
+    let gap = 0.036 + 0.107*(1.0 - u)
+    for i in 0..12 {
+        let y = 0.12 + i.to_f32()*gap
+        scene.instance(r.leaf, bloodshot.Transform3D.at(pt(0.0, y, 0.0)), white)
+    }
+    let h = 0.16 + 12.0*gap
+    scene.instance(r.cover, bloodshot.Transform3D.at(pt(0.0, h, 0.0)), ink)
+    scene.instance(r.label, bloodshot.Transform3D.at(pt(0.0, h+0.055, -0.48)), white)
+    for j in 0..3 {
+        scene.instance(r.mark, bloodshot.Transform3D.at(pt(-0.12, h+0.07, -0.62+j.to_f32()*0.14)), ink)
+    }
+    scene.area_light(r.lamp, pt(-3.0, 5.0, 2.5), pt(0.0, 0.5, 0.0), pt(0.0, 1.0, 0.0), 4.0, 4.0, pt(185.0, 185.0, 185.0))
+}
+
+impl bloodshot.Painter for Archive {
+    fn draw(r: Archive, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut view: ui.View<bloodshot.PreviewMsg>) {
+        view.stack("Case", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v =>
+            let x = bloodshot.ramp(sample.t_ns, bloodshot.ms(80), bloodshot.ms(1800))
+            let u = x*x*(3.0 - 2.0*x)
+            let eye = lens(u)
+            bind_pages(r, mut stage.scene3d, eye, u)
+        }
+    }
+}
+
+priv fn archive_scene() -> bloodshot.Scene<Archive> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let rig = Archive {
+        cover: g.add(bloodshot.Mesh3D.slab(pt(1.96, 0.09, 2.52), 0.035))
+        leaf: g.add(bloodshot.Mesh3D.slab(pt(1.88, 0.028, 2.42), 0.009))
+        label: g.add(bloodshot.Mesh3D.slab(pt(1.5, 0.015, 0.62), 0.005))
+        mark: g.add(bloodshot.Mesh3D.slab(pt(0.97, 0.009, 0.055), 0.002))
+        paper: g.add(bloodshot.Mesh3D.cyclorama(30.0, 10.0, -8.0, 3.6, 12.0))
+        lamp: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Bind")
+    seq.seek(bloodshot.ms(2000))
+    bloodshot.Scene<Archive> {
+        title: "CaseFile", duration_ns: bloodshot.ms(2000), rig: move rig, geometry: move g
+        spec: bloodshot.CanvasSpec { width_px: bloodshot.EvenPx(480u32), height_px: bloodshot.EvenPx(480u32), fps: bloodshot.Fps(24u32), ..bloodshot.CanvasSpec.hd1080p60() }
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(archive_scene()?) } catch {
+            e => { std.sys.Stdio.eprintln(e.detail); 1u8 }
+        }
+    }
+}
