@@ -36,3 +36,16 @@ assert.equal(
   clean(readFileSync("transcript.txt")),
 );
 console.log("Verified export, captions and transcript");
+// Sample the center of each four-second scene, clear of pixel transitions.
+const stats = exec("ffmpeg", [
+  "-v", "error", "-i", file, "-vf",
+  "select='eq(mod(n,96),48)',signalstats,metadata=print:key=lavfi.signalstats.SATMAX:file=-",
+  "-an", "-f", "null", "-",
+]).toString();
+const saturation = [...stats.matchAll(/SATMAX=(\d+)/g)].map(m => Number(m[1]));
+assert.deepEqual(
+  saturation.map(value => value > 20),
+  [true, true, false, true, true, true, false, true, false, false],
+  "Expected color in the five recorded clips and the Agent City hero",
+);
+console.log("Verified Agent City colors and monochrome graphics", saturation);

@@ -96,7 +96,7 @@ async function draw(t) {
       pointer(tx + 635 + 75 * (1 - p), 741 + 17 * Math.sin(t * 3), 10, b, f);
   } else if (n === 1) {
     c.drawImage(hero, 368, 0, 1920, 1080);
-    box(0, 0, 942, H, "#060b10");
+    box(0, 0, 942, H, "#0a0a0a");
     line("Agent", 88, 406, 219);
     line("City", 88, 636, 219, 0.11);
     tag("Tool activity, mapped", 97, 814, 48);

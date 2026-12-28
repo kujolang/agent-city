@@ -6,7 +6,7 @@ A coder builds a release notes tool. A separate agent reviews the code, then the
 
 ## What appears on screen
 
-The city footage comes from the [recorded mission](../../evidence/reviewed-release-tool/README.md) on October 8, 2026. Excerpts from the original game-only MP4 are presented in monochrome. They follow the coder and checker. The review scene uses the saved static assessment and an animated dossier. The city reflects observed activity and can show a visit after the underlying work completes. The exported file and the execution record establish the outcome.
+The city footage comes from the [recorded mission](../../evidence/reviewed-release-tool/README.md) on October 8, 2026. Excerpts from the original game-only MP4 are shown in their original colors. They follow the coder and checker. The review scene uses the saved static assessment and an animated dossier. The city reflects observed activity and can show a visit after the underlying work completes. The exported file and the execution record establish the outcome.
 
 ## Verify
 
