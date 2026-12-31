@@ -10,7 +10,7 @@ The city footage comes from the [recorded mission](../../evidence/reviewed-relea
 
 ## Verify
 
-Run `node replay.mjs` here with Node and Kujo 1.11.0 installed. It reads the saved mission and review, copies the agent-written Kujo tool and input into a temporary directory, and runs the documented interpreter command. It checks the 97-byte file against the recorded release notes and checks printed output separately. The temporary files are removed automatically. This replays the tool without launching a model or recreating the original mission.
+Run `node replay.mjs` here with Node and Kujo 1.12.0 installed. It reads the saved mission and review, copies the agent-written Kujo tool and input into a temporary directory, and runs the documented interpreter command. It checks the 97-byte file against the recorded release notes and checks printed output separately. The temporary files are removed automatically. This replays the tool without launching a model or recreating the original mission.
 
 Run `node check.mjs` with FFmpeg and ffprobe to verify the replay, video streams, captions and transcript. Only use `node replay.mjs --record` to deliberately refresh the selected evidence.
 

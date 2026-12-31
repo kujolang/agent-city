@@ -81,7 +81,7 @@ try {
     "utf8",
   );
   assert.equal(result.trim(), "37");
-  assert.equal(version.trim(), "kujo 1.11.0");
+  assert.equal(version.trim(), "kujo 1.12.0");
   // Verify the invocation's receipt AND independently confirm no owned container remains.
   const containers = await boundedCommand(
     "docker",
